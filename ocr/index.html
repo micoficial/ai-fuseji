@@ -54,6 +54,8 @@
     <div>
       <textarea id="text" spellcheck="false" aria-label="読み取った文字"></textarea>
       <p><button id="copy" class="btn primary">テキストをコピー</button> <span class="muted small">読み間違いがあるので、使う前に目で確かめてください。</span></p>
+      <p id="mask"><button id="maskbtn" class="btn" type="button">AIに貼る前に、名前・口座番号を伏せ字にする</button> <span id="maskinfo" class="muted small" role="status"></span></p>
+      <p id="maskafter" class="small" hidden>金額や項目名はそのまま残ります。伏せ忘れがないか目で確かめてから、AIに貼ってください。毎回やるなら、右クリックで伏せられる無料の拡張機能が便利です → <a href="https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo?utm_source=micoficial_site&utm_medium=ocr_mask" rel="noopener">Chrome拡張「AI伏せ字」</a> ／ <a href="https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop?utm_source=micoficial_site&utm_medium=ocr_mask" rel="noopener">Edgeアドオン</a>。AIの答えを元の名前に戻すのは<a href="../">体験ページ</a>で。会社で使うなら、社名や取引先名をいくつでも登録できる <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=ocr_mask" rel="noopener">Pro版（買い切り ¥1,480＋消費税）</a>。</p>
     </div>
   </div>
 </section>
@@ -87,6 +89,7 @@
 <script type="module">
 import Tesseract from "./vendor/tesseract.esm.min.js";
 import { clean } from "./text.js";
+import { mask } from "../mask.js";
 const $ = (id) => document.getElementById(id);
 const u = (p) => new URL(p, import.meta.url).href;
 const workers = new Map();
@@ -138,6 +141,15 @@ async function run(blob) {
   } finally { $("prog").hidden = true; }
 }
 $("join").addEventListener("change", render);
+$("maskbtn").addEventListener("click", () => {
+  const src = $("text").value;
+  if (!src.trim()) { $("maskinfo").textContent = "先に画像を読み取ってください。"; return; }
+  const r = mask(src);
+  $("text").value = r.masked;
+  const n = Object.keys(r.map).length;
+  $("maskinfo").textContent = n ? `${n} 種類の語を伏せました` : "伏せる所は見つかりませんでした（読み違いで見落とすことがあります）";
+  $("maskafter").hidden = false;
+});
 $("copy").addEventListener("click", async () => { await navigator.clipboard.writeText($("text").value); $("status").textContent = "コピーしました"; });
 $("fileInput").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; run(f); });
 document.addEventListener("paste", (e) => { const it = [...(e.clipboardData?.items || [])].find((x) => x.type.startsWith("image/")); if (it) { e.preventDefault(); run(it.getAsFile()); } });
