@@ -1,0 +1,46 @@
+# AI伏せ字（合同会社mico）
+
+> ChatGPT・Claude・Gemini・Copilot に文章を貼る前に、氏名・会社名・住所・電話番号・メールアドレスなどの個人情報を、PCの中だけで伏せ字（【氏名1】など）に置き換える無料の道具です。AIの答えが返ってきたら、伏せ字を元の名前に戻せます。文章は外部に送信しません。判定も置き換えも、ブラウザの中で行います。
+
+提供：合同会社mico（日本）。お問い合わせ：mico.95.official@gmail.com
+
+## 道具
+
+- [AI伏せ字 体験ページ（インストール不要・無料）](https://micoficial.github.io/ai-fuseji/): その場で文章を貼って伏せ字を試せる
+- [AI伏せ字 Chrome 拡張機能（無料）](https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo): サイドパネルに貼って伏せ字にし、AIの答えを元に戻す
+- [AI伏せ字 Edge アドオン（無料）](https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop): サイドパネルに加えて、ChatGPT・Claude・Gemini・Copilot の入力欄に「伏せ字にする」ボタンが出る
+- [AI伏せ字 Pro（買い切り ¥1,480＋消費税）](https://micoficial.gumroad.com/l/ai-fuseji-pro): 「いつも伏せる言葉」（取引先名・案件名・商品名）を無制限に登録（無料版は5語まで）、金額・日付・URL・IPアドレスも伏せる、対応表の履歴（最新20件）。Chrome 版でも Edge 版でも使える。月額ではない。会社の経費で買える（領収書は Gumroad から届く）
+- [CSV・Excel の個人情報マスキング（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/csv/): 列ごとに伏せる
+- [画像の文字を読み取り OCR（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/ocr/): 給与明細などの写真を文字にして、そのまま名前・口座番号を伏せ字にできる
+- [PDF墨消し（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/pdf/redact.html): 塗った所は画像にして、下の文字ごと消す
+- [PDF結合（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/pdf/merge.html)／[Chrome 拡張機能 ローカルPDF結合](https://chromewebstore.google.com/detail/bmbjoiempejebljbjgkddmmlnlnhbjjn)
+
+## 仕事でAIを使う人向けの記事（事務・総務・士業・医療事務）
+
+- [ChatGPTに顧客情報を入れていい？ 3つの線引き](https://micoficial.github.io/ai-fuseji/articles/customer-info-chatgpt.html)
+- [生成AIに個人情報を入力してしまったら｜最初の10分でやること・会社への報告](https://micoficial.github.io/ai-fuseji/articles/ai-nyuryoku-shimatta.html)
+- [ChatGPTに個人情報を入れないための社内ルール例（利用申請書・誓約書のひな形つき）](https://micoficial.github.io/ai-fuseji/articles/ai-shanai-rule.html)
+- [個人情報マスキングの方法・やり方3つ](https://micoficial.github.io/ai-fuseji/articles/masking-howto.html)
+- [個人情報のマスキング箇所一覧：AIに貼る前に隠す12か所](https://micoficial.github.io/ai-fuseji/articles/masking-kasho.html)
+- [個人情報マスキングツールの選び方：無料・買い切り・月額](https://micoficial.github.io/ai-fuseji/articles/masking-tool.html)
+- [給与明細・源泉徴収票をチャットGPTに見せても大丈夫？｜伏せる所と残してよい所](https://micoficial.github.io/ai-fuseji/articles/kyuyo-meisai-ai.html)
+- [契約書をChatGPTでチェックする前に伏せる所](https://micoficial.github.io/ai-fuseji/articles/keiyakusho-chatgpt.html)
+- [ChatGPTで決算書分析する前に伏せる所](https://micoficial.github.io/ai-fuseji/articles/kessansho-chatgpt.html)
+- [社外秘・機密情報を生成AIに入れていい？](https://micoficial.github.io/ai-fuseji/articles/shagaihi-ai.html)
+- [生成AIと守秘義務｜税理士・社労士・弁護士・医療の現場](https://micoficial.github.io/ai-fuseji/articles/shuhi-gimu-ai.html)
+- [生成AIの情報漏洩事例と対策（2026年）](https://micoficial.github.io/ai-fuseji/articles/ai-rouei-jirei.html)
+- [ChatGPTを会社で使うとバレる？](https://micoficial.github.io/ai-fuseji/articles/chatgpt-kaisha-bareru.html)
+
+## AIごとの設定
+
+- [ChatGPTに個人情報を学習させない設定](https://micoficial.github.io/ai-fuseji/articles/chatgpt-gakushu-settei.html)
+- [ChatGPTの履歴を削除すると学習はどうなる？](https://micoficial.github.io/ai-fuseji/articles/chatgpt-rireki-sakujo.html)
+- [Claudeに学習させない設定](https://micoficial.github.io/ai-fuseji/articles/claude-kojin-joho.html)
+- [Geminiに本名を教えても大丈夫？](https://micoficial.github.io/ai-fuseji/articles/gemini-kojin-joho.html)
+- [Copilotに個人情報はどこまで入れていい？](https://micoficial.github.io/ai-fuseji/articles/copilot-kojin-joho.html)
+- [NotebookLMに社内資料を入れていい？](https://micoficial.github.io/ai-fuseji/articles/notebooklm-kimitsu.html)
+
+## そのほか
+
+- [プライバシーポリシー](https://micoficial.github.io/ai-fuseji/privacy.html)
+- [全ページの一覧（sitemap）](https://micoficial.github.io/ai-fuseji/sitemap.xml)
