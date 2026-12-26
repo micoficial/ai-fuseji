@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>契約書をChatGPTでチェックする前に伏せる所と、そのまま使えるプロンプト｜AI伏せ字</title>
-<meta name="description" content="契約書をChatGPTでチェック・要約したいときの下ごしらえ。当事者の会社名・個人名、署名欄の代表者、住所、口座番号など伏せる所の一覧、秘密保持条項との関係、伏せたまま使える契約書チェックのプロンプト3つを、中小企業の総務・経営者向けに整理します。">
-<meta name="keywords" content="契約書 chatgpt チェック, chatgpt 契約書 チェック プロンプト, 契約書 リーガルチェック chatgpt, chatgpt 契約書 要約, 契約書 AI 個人情報">
+<title>契約書をChatGPT・Copilot・Geminiでチェックする前に伏せる所と、そのまま使えるプロンプト｜AI伏せ字</title>
+<meta name="description" content="契約書をChatGPT・Copilot・Geminiでチェック・レビュー・要約したいときの下ごしらえ。当事者の会社名・個人名、署名欄の代表者、住所、口座番号など伏せる所の一覧、秘密保持条項との関係、伏せたまま使える契約書チェックのプロンプト3つを、中小企業の総務・経営者向けに整理します。">
+<meta name="keywords" content="契約書 chatgpt チェック, copilot 契約書チェック プロンプト, copilot 契約書レビュー, gemini 契約書チェック, chatgpt 契約書 チェック プロンプト, 契約書 リーガルチェック chatgpt, chatgpt 契約書 要約, 契約書 AI 個人情報">
 <link rel="icon" href="../icon128.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <header class="top"><div class="wrap row"><a class="brand" href="../"><img src="../icon128.png" alt="" width="32" height="32"> AI伏せ字</a><a class="btn small" href="../">無料で試す</a></div></header>
 <main class="wrap article">
-<h1>契約書をChatGPTでチェックする前に伏せる所と、そのまま使えるプロンプト</h1>
+<h1>契約書をChatGPT・Copilot・Geminiでチェックする前に伏せる所と、そのまま使えるプロンプト</h1>
 <p>取引先から届いた契約書をChatGPTに読ませると、「こちらに不利な条項はどれ？」「損害賠償の上限は？」といった問いに、条文を拾いながら答えてくれます。<br>ただ、契約書には <b>当事者の会社名・個人名、署名欄の代表者、住所、振込先の口座</b> が並びます。</p>
 <p>結論から言うと、<b>チェックに要るのは「条文の中身」。名前と番号は [会社1] [氏名1] に伏せても、チェックの答えはほとんど変わりません</b>。伏せてから貼る、が一番かんたんで安全です。</p>
 <p>※ ChatGPTの答えは法律の助言ではありません。金額の大きい契約や争いになりそうな契約は、弁護士など専門家に確かめてください。生成AIの扱いは変わることがあるので、使うAIの公式の案内と会社のルールも確かめてください。</p>
@@ -35,7 +35,9 @@
 </table>
 <p>とくに見落としやすいのが <b>個人との契約</b> です。業務委託契約で相手がフリーランスのときは、前文の「（以下「乙」という）」の前と、署名欄の「乙　◯◯ ◯◯　印」に個人の名前が入ります。</p>
 <p>金額（報酬・損害賠償の上限）は、チェックの中身そのものなので残します。名前を伏せれば、どこの会社の契約か分からなくなるので、多くの場合はそれで十分です。</p>
+<p id="keiyaku-pro">相手と秘密保持の約束があって<b>金額や日付も出したくない</b>ときは、[金額1]・[日付1] に伏せ、「金額は伏せています。高い・安いの判断は要りません」と書き添えます。条項の抜けや不利な書き方は、金額なしでも見てもらえます。無料の <a href="../">AI伏せ字</a>が伏せるのは氏名・住所・電話・メール・会社名・口座番号まで。金額・日付・URL もまとめて伏せたいときや、案件名・取引先名を6語以上登録しておきたいときは、パソコンの拡張機能で使う <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=article_keiyakusho&utm_campaign=ai_fuseji_pro" rel="noopener">Pro版（買い切り ¥1,480＋消費税）</a>があります。</p>
 <h2>伏せたまま使える契約書チェックのプロンプト3つ</h2>
+<p>ChatGPT・Copilot・Gemini のどれでも、同じ文章で頼めます。</p>
 <h3>1. こちらに不利な条項を探す</h3>
 <pre>次は[会社1]（甲）と当社（乙）の業務委託契約書の案です。当社は受託する側です。
 1. 当社に不利な条項を、条番号つきで重要な順に5つ
@@ -52,6 +54,12 @@
 Bで変わった所を条番号つきで一覧にし、当社にとって不利になった所に印を付けてください。
 （ここに伏せ字にしたAとBを貼る）</pre>
 <p>返ってきた答えの [会社1] などは、手元で元の名前に戻して読みます。伏せ字の道具を使っていれば、答えを貼るだけで元に戻せます。</p>
+<h2 id="copilot-gemini">CopilotやGeminiで契約書をチェックするとき</h2>
+<p>伏せる所もプロンプトも同じです。違うのは、貼る前に見る場所です。</p>
+<ul>
+<li><b>Copilot</b>：右上のアカウント表示を見ます。個人のMicrosoftアカウントなら、契約書はそのまま貼りません。会社のアカウントなら、会社のルールの範囲で使います。入力は会社の管理者が確認できる形で残ることがあります（<a href="copilot-kojin-joho.html">Copilotに個人情報はどこまで入れていい？</a>）</li>
+<li><b>Gemini</b>：個人のGoogleアカウントか、会社のGoogle Workspaceかで扱いが変わります。個人のアカウントなら、伏せてから貼ります（<a href="gemini-kojin-joho.html">Geminiに個人情報はどこまで入れていい？</a>）</li>
+</ul>
 <h2>契約書がPDFのときは</h2>
 <ul>
 <li><b>文字が選べるPDF</b>：本文をコピーして伏せ字の道具に貼り、伏せた文章をChatGPTに渡します。PDFをそのままアップロードすると、署名欄や別紙の名前もそのまま渡ります</li>
