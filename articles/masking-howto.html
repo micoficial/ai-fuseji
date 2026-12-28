@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>個人情報マスキングの方法・やり方3つ｜ChatGPTなどAIに貼る前に（手作業・Wordの置換・無料ツール）｜AI伏せ字</title>
-<meta name="description" content="個人情報マスキングの方法・やり方を3つ比較（ChatGPTなどAIに貼る前に）：手作業、Wordの置換、無料ツールで自動。氏名・住所・電話番号・メールを伏せ字にして、AIの答えを元に戻す手順まで。">
+<meta name="description" content="個人情報マスキングの方法・やり方を3つ比較（ChatGPTなどAIに貼る前に）：手作業、Wordの置換、無料ツールで自動。氏名・住所・電話番号・メールを伏せ字にして、AIの答えを元に戻す手順、履歴書・職務経歴書を見せる前に伏せる所まで。">
 <meta name="keywords" content="ChatGPT 個人情報 マスキング, 個人情報 マスキング やり方, 生成AI 匿名化 方法, ChatGPT 伏せ字 置換, Gemini 個人情報 学習させない 設定, Copilot 学習させない">
 <link rel="icon" href="../icon128.png">
 <link rel="stylesheet" href="../style.css">
@@ -69,6 +69,22 @@ const $=(i)=>document.getElementById(i);
 $("trybtn").onclick=()=>{const r=mask($("tryin").value);$("tryout").textContent=r.masked;$("trycopy").hidden=false;$("tryafter").hidden=false;};
 $("trycopy").onclick=()=>{navigator.clipboard?.writeText($("tryout").textContent);$("trycopy").textContent="コピーしました";};
 </script>
+<h2 id="rirekisho">履歴書・職務経歴書をChatGPT（チャッピー）に見せる前に伏せる所</h2>
+<p>添削や自己PRの下書きを頼むとき、履歴書をまるごと貼る必要はありません。AIが見たいのは「何をしてきたか」で、「だれか」は要らないからです。</p>
+<ul>
+<li><b>消してよい（貼らない）</b>：氏名とふりがな、生年月日、住所、電話番号、メールアドレス、顔写真</li>
+<li><b>置き換える</b>：勤めた会社の名前 → [会社1]、学校の名前 → [学校1]。業種や規模（「食品の卸・社員50人ほど」）を書き添えると、添削の質は落ちにくくなります</li>
+<li><b>いちばん忘れやすい</b>：仕事の中身に出てくる<b>取引先の名前、発売前の商品やプロジェクトの名前、公表されていない売上の数字</b>。自分の個人情報ではなく、前の会社の秘密に当たることがあります。応募先に出す書類でも、書いてよいか確かめておくと安心です</li>
+</ul>
+<p>上の「AI伏せ字」に、作り物の職務経歴書を入れて試しました（2026年12月28日）。</p>
+<ul>
+<li><b>自動で伏せられた</b>：氏名、読みがな、生年月日、住所、電話、メール、「株式会社」の付いた会社名</li>
+<li><b>そのまま残った</b>：「株式会社」の付かない取引先の名前（アオバ食品）、商品の名前、学校の名前、「年間売上1,250万円」などの金額、在籍期間</li>
+</ul>
+<p>残った名前は自分で書き換えるか、拡張機能（無料）の「いつも伏せる言葉」に登録します。無料版で5語まで登録できるので、自分の職務経歴書1通なら、たいてい無料で足ります。</p>
+<h3 id="saiyo">採用の仕事で、応募者の書類をAIに要約させるとき</h3>
+<p>応募者の履歴書は、会社が預かっている個人情報です。自分の書類とちがって、本人は「AIに入れられる」と思っていないかもしれません。会社のルールで認められているかを先に確かめ、認められている場合も、氏名・連絡先・生年月日・顔写真は外し、志望動機と職務の中身だけを伏せ字にして貼ります。病歴や家族のことが書かれた欄は、伏せ字にしても貼りません（<a href="customer-info-chatgpt.html">線引きの考え方</a>）。</p>
+<p>応募者や取引先が入れ替わる仕事では、登録する言葉が5語では足りなくなります。言葉を無制限に登録し、金額・日付・URLも伏せるなら <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=article_howto_saiyo&utm_campaign=ai_fuseji_pro" rel="noopener">AI伏せ字 Pro（買い切り ¥1,480＋消費税）</a>があります。パソコンの Chrome・Edge 用です（<a href="../#faq-keihi">領収書の出し方</a>）。</p>
 <h2>あわせてChatGPT・Gemini・Copilotの「学習させない設定」も（ただし伏せ字の代わりにはならない）</h2>
 <p>マスキングとは別に、使っているAIの「入力した内容を学習に使わない」設定も確かめておきましょう。項目の名前はときどき変わるので、近い名前のものを探してください（2026年10月時点）。</p>
 <ul>
