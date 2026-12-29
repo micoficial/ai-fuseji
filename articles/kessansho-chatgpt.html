@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChatGPTで決算書分析・確定申告をする前に伏せる所と、そのまま使えるプロンプト｜AI伏せ字</title>
-<meta name="description" content="決算書の分析や、確定申告の経費・勘定科目をChatGPT（チャットGPT・チャッピー）に聞く前の下ごしらえ。会社名・取引先・口座番号など伏せる所の一覧、金額は残してよいか、伏せたまま使えるプロンプトを、経営者・経理・個人事業主向けに整理します。">
+<meta name="description" content="決算書の分析や、確定申告の経費・勘定科目・仕訳をChatGPT（チャットGPT・チャッピー）やGeminiに聞く前の下ごしらえ。会社名・取引先・口座番号など伏せる所の一覧、金額は残してよいか、伏せたまま使えるプロンプトを、経営者・経理・個人事業主向けに整理します。">
 <meta name="keywords" content="chatgpt 決算書分析, chatgpt 決算書分析プロンプト, chatgpt 決算書 要約, 決算書 AI 分析, 勘定科目内訳明細書 個人情報, 確定申告 chatgpt, chatgpt 確定申告 勘定科目, chatgpt 確定申告 経費, chatgpt 確定申告 プロンプト">
 <link rel="icon" href="../icon128.png">
 <link rel="stylesheet" href="../style.css">
@@ -14,7 +14,7 @@
 <main class="wrap article">
 <h1>ChatGPTで決算書分析・確定申告をする前に伏せる所と、そのまま使えるプロンプト</h1>
 <p>決算書をChatGPTに読ませると、「利益率はどう動いた？」「借入の返済は無理がない？」といった問いに、数字を拾いながら答えてくれます。<br>ただ、決算書には <b>会社名・代表者名・取引先・口座番号</b>、内訳書には <b>個人の貸主や役員の名前</b> まで載っています。</p>
-<p class="small">個人事業主・フリーランスの方で、確定申告の経費や勘定科目をChatGPTに聞きたいときは → <a href="#kakutei">確定申告でChatGPTに聞くとき</a></p>
+<p class="small">個人事業主・フリーランスの方で、確定申告の経費や勘定科目をChatGPTに聞きたいときは → <a href="#kakutei">確定申告でChatGPTに聞くとき</a><br>通帳やカードの明細から仕訳を作らせたいときは → <a href="#shiwake">AIに仕訳を作らせるとき</a></p>
 <p>結論から言うと、<b>分析に要るのは「科目と金額」。名前と番号は伏せても、分析の答えはほとんど変わりません</b>。伏せてから貼る、が一番かんたんで安全です。</p>
 <p>※ 生成AIの扱いは変わることがあります。最終的には、使うAIの公式の案内、会社のルール、顧問の税理士の考えを確かめてください。</p>
 <h2>貼る前に確かめる3つ</h2>
@@ -99,6 +99,30 @@ $("trybtn").onclick=()=>{const r=mask($("tryin").value);$("tryout").textContent=
 $("trycopy").onclick=()=>{navigator.clipboard?.writeText($("tryout").textContent);$("trycopy").textContent="コピーしました";};
 </script>
 <p>※ 銀行名・支店名は伏せないので、気になるときは手で消してください。判定は機械的なルールなので、見落としがありえます。AIに送る前に、伏せ字の文章を目で確かめてください。</p>
+<h2 id="shiwake">AIに仕訳を作らせるとき（ChatGPT・Gemini・Claude）</h2>
+<p>通帳やカードの明細を貼って「仕訳にして」と頼むと、日付・借方・貸方・金額・摘要の表まで一度に作ってくれます。<b>仕訳に要るのは「日付・金額・何の支払いか」で、相手の名前は [会社1] のままでも科目は選べます</b>。</p>
+<p>気をつけたいのは、明細には相手の名前が何十件も並ぶことです。作り物の明細をこのサイトの無料の判定に通すと、次のようになりました。</p>
+<table>
+<thead><tr><th>元の明細</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>振込 カ）ミナトシヨウジ 330,000</td><td>伏せた：[会社1]</td></tr>
+<tr><td>引落 株式会社みなと商事 リース料 22,000</td><td>伏せた：[会社2]（上と同じ会社でも、書き方が違うと別の番号になります）</td></tr>
+<tr><td>普通 1234567 名義 サトウ ハナコ</td><td>伏せた：[口座番号1]、[氏名1]</td></tr>
+<tr><td>振込 タナカ ケンイチ 85,000</td><td><b>残った</b>（「名義」などの手がかりが無いカタカナの名前）</td></tr>
+<tr><td>振込 デザイン工房ひかり 外注費 55,000</td><td><b>残った</b>（「株式会社」などが付かない屋号・店の名前）</td></tr>
+<tr><td>登録番号 T1234567890123</td><td><b>残った</b>（インボイスの登録番号。国税庁の公表サイトで引くと事業者の名前が分かります）</td></tr>
+</tbody>
+</table>
+<p>残った名前は、貼る前に手で消すか、「いつも伏せる言葉」に登録しておきます。店の名前を消すと科目が選べなくなるときは、「飲食店」「文具店」のように種類に置き換えます。</p>
+<h3>伏せたまま使える仕訳のプロンプト</h3>
+<pre>次の明細を仕訳にしてください。相手先は伏せ字にしてあります。[会社1] などの記号は変えずに残してください。
+・列は「日付、借方科目、借方金額、貸方科目、貸方金額、摘要」のCSV
+・何の支払いか分からない行は、推測で決めずに「要確認」と書く
+・消費税の区分は決めつけず、8%の可能性がある行と、インボイスの有無を確かめる行に印を付ける
+・最後に、入金の合計と出金の合計を書く
+（ここに伏せ字にした明細を貼る）</pre>
+<p>できた表は、<b>合計が元の明細と合うか</b>を先に見ます。行の抜けや金額の写し間違いはここで見つかります。消費税の区分と、判断が分かれる科目は、会計ソフトの設定か税理士で確かめてください。</p>
+<p id="shiwake-pro">毎月の記帳で使うなら、取引先の名前をパソコンの拡張機能（<a href="https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake" rel="noopener">Chrome</a> ／ <a href="https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake" rel="noopener">Edge</a>）に登録しておくと、毎回まとめて伏せられます。登録は5語まで無料です。取引先が5つに収まるなら、無料のままで足ります。それより多いなら、登録数に上限のない <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake&utm_campaign=ai_fuseji_pro" rel="noopener">Pro版（買い切り ¥1,480＋消費税）</a> があります。</p>
 <h2>決算書がPDFのときは</h2>
 <ul>
 <li><b>文字が選べるPDF</b>：本文をコピーして伏せ字の道具に貼り、伏せた文章をChatGPTに渡します。PDFそのものをアップロードすると、伏せ忘れがそのまま渡ります</li>
