@@ -38,6 +38,8 @@ export function guessMode(header) {
   if (/氏名|名前|お名前|フリガナ|ふりがな|カナ|担当者|患者名|顧客名|name/i.test(h)) return "pseudo";
   if (/電話|TEL|携帯|FAX|メール|mail|住所|address|番地|マイナンバー|個人番号|口座|カード|生年月日|誕生日|保険証/i.test(h)) return "all";
   if (/備考|メモ|コメント|内容|自由|note|memo|comment/i.test(h)) return "auto";
+  if (/郵便番号|〒/.test(h)) return "all";
+  if (/会社名|取引先|得意先|仕入先|勤務先|屋号|店名|^お客様名?$/.test(h) && !/コード|番号|ID|区分/i.test(h)) return "pseudo";
   return "keep";
 }
 

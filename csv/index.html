@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSV・Excelの個人情報マスキングツール（無料・アップロードなし）｜列ごとに伏せる</title>
-<meta name="description" content="顧客リストや患者名簿のCSV・Excel（.xlsx）から、氏名・電話番号・住所・メールなどの個人情報を列ごとにマスキングする無料ツール。同じ人は同じ番号に置き換えるので集計・分析はそのまま。Excel の Shift_JIS も読めます。アップロードせずブラウザの中だけで処理、登録・インストール不要。">
+<title>CSV・Excelの個人情報マスキングツール（無料・アップロードなし）｜ChatGPT・Claudeに読み込ませる前に列ごとに伏せる</title>
+<meta name="description" content="エクセル（.xlsx）やCSVをChatGPT・Claude・Copilot・Geminiに読み込ませる前に。顧客リストや患者名簿から、氏名・電話番号・住所・メールなどの個人情報を列ごとにマスキングする無料ツール。同じ人は同じ番号に置き換えるので集計・分析はそのまま。Excel の Shift_JIS も読めます。アップロードせずブラウザの中だけで処理、登録・インストール不要。">
 <meta property="og:title" content="CSV・Excelの個人情報マスキングツール（無料・アップロードなし）">
 <meta property="og:description" content="CSVの氏名・電話・住所を列ごとに伏せる。ファイルは外部に送らずブラウザの中だけで。">
 <link rel="icon" href="../icon128.png">
@@ -62,10 +62,41 @@
   <div class="card"><h3>ほかの道具</h3><p>文章やメールの個人情報を伏せるなら<a href="../">AI伏せ字</a>、画像の文字を読むなら<a href="../ocr/">画像の文字読み取り</a>（どれもアップロードなし）。</p></div>
 </section>
 
+<section class="wrap faq" id="ai">
+  <h2>エクセルをChatGPT・Claude・Copilot・Geminiに読み込ませる前に</h2>
+  <p>集計・分析・関数づくりを頼むだけなら、AIに本物の名前や電話番号は要りません。ファイルを渡す前に、次の順で伏せます。</p>
+  <ol>
+    <li>元のファイルを上の欄に入れて、列ごとの伏せ方を確かめる</li>
+    <li>「マスキングして保存」で、名前の最後に _masked が付いたCSVを作る</li>
+    <li><b>_masked のほうだけ</b>をAIに渡す。アドインで使うときは、_masked のCSVをExcelで開いてから使う</li>
+  </ol>
+  <h3>伏せるとこうなります（作り物の名簿）</h3>
+  <div class="preview"><table>
+    <tr><td>会員番号</td><td>氏名</td><td>電話番号</td><td>購入日</td><td>金額</td><td>備考</td></tr>
+    <tr><td>1001</td><td>氏名001</td><td>●●●</td><td>2026/11/02</td><td>12800</td><td>[氏名1]様より配送日の変更依頼</td></tr>
+    <tr><td>1002</td><td>氏名002</td><td>●●●</td><td>2026/11/05</td><td>4500</td><td>[会社1]の[氏名1]様から紹介。みどり商店へ請求</td></tr>
+    <tr><td>1001</td><td>氏名001</td><td>●●●</td><td>2026/11/20</td><td>9800</td><td></td></tr>
+  </table></div>
+  <p>同じ人は同じ番号なので、「だれが何回買ったか」はそのまま数えられます。<b>残る物もあります</b>：会員番号・日付・金額と、備考の中の「みどり商店」のような「株式会社」の付かない店名です。会員番号から本人が分かる表なら、その列も「置き換え」にしてください。備考の [氏名1] は行ごとに付く番号なので、行が違えば別の人です。</p>
+  <h3>そのまま使える頼み方</h3>
+  <pre style="white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px">このCSVは購入履歴です。氏名は「氏名001」のような番号に置き換えてあり、同じ番号は同じ人です。
+・月ごとの売上合計と件数
+・2回以上買った人の番号と合計金額
+を表にしてください。元の氏名を推測したり、●●● を埋めたりしないでください。</pre>
+  <h3>ファイルを渡すとき、AIごとに確かめること</h3>
+  <ul>
+    <li><b>ChatGPT（個人のアカウント）</b>：モデルの改善に使う設定が、初めからオンになっています。設定の「データ コントロール」でオフにできます。別に保存されたファイルは、チャットを消しても残ることがあります（<a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" rel="noopener">OpenAI のヘルプ</a>）</li>
+    <li><b>Claude for Excel（アドイン）</b>：Claude がブックから読んだ内容は、Anthropic に送られます（<a href="https://claude.com/docs/office-agents/excel" rel="noopener">公式の説明</a>）。名簿のシートが入ったままのブックでは使わないのが無難です</li>
+    <li><b>会社の Microsoft 365 Copilot</b>：入力やデータを基盤モデルの学習には使わない、と案内されています（<a href="https://learn.microsoft.com/ja-jp/copilot/microsoft-365/microsoft-365-copilot-privacy" rel="noopener">Microsoft の説明</a>）。使ってよいデータの範囲は、会社のルールで確かめてください</li>
+  </ul>
+  <p class="muted">2026年12月30日に公式の説明で確かめました。AIの設定や扱いは変わることがあります。</p>
+  <p id="csv-pro"><b>備考や問い合わせの文章を、毎日AIに貼る仕事なら</b>：このページには、伏せる言葉を登録する機能はありません。「みどり商店」のような店名・取引先名は、文章用の拡張機能 AI伏せ字に登録しておくと毎回伏せられます。5つまでなら無料版で足ります。取引先がもっと多い、金額・日付も伏せたいという方には、<a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=csv_ai&utm_campaign=ai_fuseji_pro" rel="noopener">AI伏せ字 Pro（買い切り ¥1,480＋消費税・パソコンの Chrome／Edge 用）</a>があります。</p>
+</section>
+
 <section class="wrap install" id="ext">
   <h2>ChatGPTに貼る前に伏せるなら、拡張機能で</h2>
   <p>AI伏せ字は、文章の氏名・電話・住所などを [氏名1] のような伏せ字にして、AIの答えを元に戻す Chrome 拡張機能です。無料、PCの中だけで動きます。</p>
-  <p><a class="btn primary big" href="https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo?utm_source=micoficial_site&utm_medium=csv_mask" rel="noopener">Chromeウェブストアで見る</a></p>
+  <p><a class="btn primary big" href="https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo?utm_source=micoficial_site&utm_medium=csv_mask" rel="noopener">Chromeウェブストアで見る</a> <a class="btn big" href="https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop?utm_source=micoficial_site&utm_medium=csv_mask" rel="noopener">Edgeアドオンで見る</a></p>
 </section>
 
 <section class="wrap faq">

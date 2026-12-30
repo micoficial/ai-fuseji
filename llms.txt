@@ -10,7 +10,7 @@
 - [AI伏せ字 Chrome 拡張機能（無料）](https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo): サイドパネルに貼って伏せ字にし、AIの答えを元に戻す
 - [AI伏せ字 Edge アドオン（無料）](https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop): サイドパネルに加えて、ChatGPT・Claude・Gemini・Copilot の入力欄に「伏せ字にする」ボタンが出る
 - [AI伏せ字 Pro（買い切り ¥1,480＋消費税）](https://micoficial.gumroad.com/l/ai-fuseji-pro): 「いつも伏せる言葉」（取引先名・案件名・商品名）を無制限に登録（無料版は5語まで）、金額・日付・URL・IPアドレスも伏せる、対応表の履歴（最新20件）。Chrome 版でも Edge 版でも使える。月額ではない。会社の経費で買える（領収書は Gumroad から届く）
-- [CSV・Excel の個人情報マスキング（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/csv/): 列ごとに伏せる
+- [CSV・Excel の個人情報マスキング（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/csv/): 列ごとに伏せる。ChatGPT・Claude・Copilot にエクセルを読み込ませる前の手順つき
 - [画像の文字を読み取り OCR（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/ocr/): 給与明細などの写真を文字にして、そのまま名前・口座番号を伏せ字にできる
 - [PDF墨消し（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/pdf/redact.html): 塗った所は画像にして、下の文字ごと消す
 - [PDF結合（無料・アップロードなし）](https://micoficial.github.io/ai-fuseji/pdf/merge.html)／[Chrome 拡張機能 ローカルPDF結合](https://chromewebstore.google.com/detail/bmbjoiempejebljbjgkddmmlnlnhbjjn)
