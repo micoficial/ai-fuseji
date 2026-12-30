@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF墨消し（無料・オフライン・アップロードなし）｜墨消しツールがない場合に</title>
-<meta name="description" content="PDFの名前・住所・マイナンバーなどを、囲むだけで黒く塗りつぶす無料の墨消しツール。塗ったページは画像にして保存するので、下の文字をコピーや検索で読み出されません。Acrobat Readerに墨消しツールがない場合に。アップロードせずブラウザの中だけで処理、Windows・Mac、登録不要。">
+<title>PDF墨消し・黒塗り（無料・オフライン・アップロードなし）｜墨消しツールがない場合・AIに読み込ませる前に</title>
+<meta name="description" content="PDFの名前・住所・マイナンバーなどを、囲むだけで黒く塗りつぶす無料の墨消しツール。塗ったページは画像にして保存するので、下の文字をコピーや検索で読み出されません。Acrobat Readerに墨消しツールがない場合や、ChatGPT・Copilot・Gemini・ClaudeにPDFを読み込ませる前に。アップロードせずブラウザの中だけで処理、Windows・Mac、登録不要。">
 <meta property="og:title" content="PDF墨消し（無料・アップロードなし）">
 <meta property="og:description" content="囲むだけで黒塗り。下の文字ごと消して保存。ファイルを外部に送りません。">
 <link rel="icon" href="merge-icon128.png">
@@ -60,6 +60,30 @@
   <div class="card"><h3>黒い四角を重ねるだけでは危ない</h3><p>注釈やWordの図形で黒い四角を重ねただけだと、下の文字は残っています。コピーして貼ると読めたり、AIにPDFを読ませると中身を答えたりします。このページは塗った後の見た目を画像にするので、文字は残りません。</p></div>
   <div class="card"><h3>本当に送っていない？</h3><p>PDFの表示も塗りつぶしも保存も、このページのプログラムがあなたのブラウザの中で行います。サーバーに送る仕組みはありません。読み込んだあとは、ネットを切っても動きます。</p></div>
   <div class="card"><h3>ほかの道具</h3><p>AIに貼る文章の名前や電話番号を自動で伏せるなら<a href="../">AI伏せ字</a>、書類をまとめるなら<a href="merge.html">PDF結合</a>、重くなったら<a href="compress.html">PDF圧縮</a>（どれもアップロードなし）。</p></div>
+</section>
+
+<section class="wrap faq" id="ai">
+  <h2>ChatGPT・Copilot・Gemini・ClaudeにPDFを読み込ませる前に</h2>
+  <p>契約書や請求書の要約・確認を頼むだけなら、AIに本物の名前や口座番号は要りません。渡す前に、次の順で消します。</p>
+  <ol>
+    <li>PDFを上の欄に入れて、名前・住所・電話・口座番号・印影をドラッグで囲む。<b>同じ名前が2ページ目以降やヘッダーにも出てこないか</b>、最後のページまで見る</li>
+    <li>「墨消しして保存」で、名前の最後に _墨消し が付いたPDFを作る</li>
+    <li>保存したPDFを開き、消したはずの名前で検索（Ctrl+F）する。出てきたら、塗っていないページに残っています</li>
+    <li>ファイル名に会社名や人の名前が入っていたら変えてから、<b>_墨消し のほうだけ</b>をAIに渡す</li>
+  </ol>
+  <h3>塗ったPDFをAIが読めないとき</h3>
+  <p>塗ったページは文字ではなく画像になります。スキャンした書類と同じで、AIやプランによっては読めなかったり、数字を読み違えたりします。</p>
+  <ul>
+    <li><b>ChatGPT</b>：PDFの中の文字と画像の両方を読めると案内されています。ただし、プロジェクトのファイルなどに入れたPDFでは、中の画像が含まれないことがあります。チャットに直接付けてください（<a href="https://help.openai.com/en/articles/8555545-file-uploads-faq" rel="noopener">OpenAI のヘルプ</a>、2026年12月30日に確認。無料版で付けられるファイルは1日3つと書かれています）</li>
+    <li><b>読めないAIでは</b>：PDFの文字をコピーして<a href="../">AI伏せ字の体験ページ</a>で伏せ、文章として貼るほうが確実です。文字を選べないスキャンのPDFは、画面を撮って<a href="../ocr/">画像の文字読み取り</a>に貼ると文字にできます</li>
+  </ul>
+  <h3>そのまま使える頼み方</h3>
+  <pre style="white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px">このPDFの黒い部分は、個人情報なので消してあります。中身を推測しないでください。
+・要点を5行で
+・日付と期限を表に
+・読み取りに自信がない数字には「要確認」と付ける
+でまとめてください。</pre>
+  <p id="redact-pro"><b>1枚ずつ囲むのが手間なら</b>：このページは手で囲む道具で、名前を自動では探しません。月に数枚ならこれで足ります。文字をコピーできるPDFを毎日AIに貼る仕事なら、文章用の拡張機能 AI伏せ字のほうが早いです。取引先名は5つまで無料で登録できます。もっと多い、金額・日付も伏せたいという方には、<a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=pdf_redact_ai&utm_campaign=ai_fuseji_pro" rel="noopener">AI伏せ字 Pro（買い切り ¥1,480＋消費税・パソコンの Chrome／Edge 用）</a>があります。</p>
 </section>
 
 <section class="wrap install" id="ext">
