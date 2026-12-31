@@ -40,6 +40,8 @@ export function guessMode(header) {
   if (/備考|メモ|コメント|内容|自由|note|memo|comment/i.test(h)) return "auto";
   if (/郵便番号|〒/.test(h)) return "all";
   if (/会社名|取引先|得意先|仕入先|勤務先|屋号|店名|^お客様名?$/.test(h) && !/コード|番号|ID|区分/i.test(h)) return "pseudo";
+  // 社員番号は人を特定できる。給与の月ごとの比較ができるよう、同じ値は同じ番号にする
+  if (/(社員|従業員|職員|スタッフ)(番号|コード|No\.?|ID)/i.test(h)) return "pseudo";
   return "keep";
 }
 
