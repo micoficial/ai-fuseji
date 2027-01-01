@@ -14,7 +14,7 @@
 <main class="wrap article">
 <h1>ChatGPTで決算書分析・確定申告をする前に伏せる所と、そのまま使えるプロンプト</h1>
 <p>決算書をChatGPTに読ませると、「利益率はどう動いた？」「借入の返済は無理がない？」といった問いに、数字を拾いながら答えてくれます。<br>ただ、決算書には <b>会社名・代表者名・取引先・口座番号</b>、内訳書には <b>個人の貸主や役員の名前</b> まで載っています。</p>
-<p class="small">個人事業主・フリーランスの方で、確定申告の経費や勘定科目をChatGPTに聞きたいときは → <a href="#kakutei">確定申告でChatGPTに聞くとき</a><br>通帳やカードの明細から仕訳を作らせたいときは → <a href="#shiwake">AIに仕訳を作らせるとき</a></p>
+<p class="small">個人事業主・フリーランスの方で、確定申告の経費や勘定科目をChatGPTに聞きたいときは → <a href="#kakutei">確定申告でChatGPTに聞くとき</a><br>通帳やカードの明細から仕訳を作らせたいときは → <a href="#shiwake">AIに仕訳を作らせるとき</a><br>Claude in Chrome や Cowork に手伝わせたいときは → <a href="#claude">確定申告を Claude に手伝わせるとき</a></p>
 <p>結論から言うと、<b>分析に要るのは「科目と金額」。名前と番号は伏せても、分析の答えはほとんど変わりません</b>。伏せてから貼る、が一番かんたんで安全です。</p>
 <p>※ 生成AIの扱いは変わることがあります。最終的には、使うAIの公式の案内、会社のルール、顧問の税理士の考えを確かめてください。</p>
 <h2>貼る前に確かめる3つ</h2>
@@ -63,6 +63,7 @@
 <p>返ってきた答えの [会社2] などは、手元で元の名前に戻して読みます。伏せ字の道具を使っていれば、答えを貼るだけで元に戻せます。</p>
 <h2 id="kakutei">確定申告でChatGPT（チャッピー）に経費・勘定科目を聞くとき（個人事業主・フリーランス）</h2>
 <p>「この支出はどの勘定科目？」「家賃はどこまで経費にできる？」をChatGPT（チャットGPT、「チャッピー」とも呼ばれます）に聞く人が増えています。考え方は決算書と同じで、<b>答えに要るのは「何に・いくら使ったか」だけ。名前と番号は要りません</b>。</p>
+<p class="small">令和8年分（2026年分）の確定申告の受付は、2027年2月16日（火）〜3月15日（月）です。還付の申告は2月15日以前でも出せます（<a href="https://www.nta.go.jp/publication/pamph/koho/campaign/r9/Feb/01.htm" rel="noopener">国税庁の案内</a>、2027年1月1日に確認）。</p>
 <table>
 <thead><tr><th>手元の書類</th><th>伏せる所</th><th>残してよい所</th></tr></thead>
 <tbody>
@@ -123,6 +124,19 @@ $("trycopy").onclick=()=>{navigator.clipboard?.writeText($("tryout").textContent
 （ここに伏せ字にした明細を貼る）</pre>
 <p>できた表は、<b>合計が元の明細と合うか</b>を先に見ます。行の抜けや金額の写し間違いはここで見つかります。消費税の区分と、判断が分かれる科目は、会計ソフトの設定か税理士で確かめてください。</p>
 <p id="shiwake-pro">毎月の記帳で使うなら、取引先の名前をパソコンの拡張機能（<a href="https://chromewebstore.google.com/detail/clhnanhhikamfccidiibgbbfhnkgefjo?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake" rel="noopener">Chrome</a> ／ <a href="https://microsoftedge.microsoft.com/addons/detail/cdokmdjggnfaekbpjjhhindbgaacbjop?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake" rel="noopener">Edge</a>）に登録しておくと、毎回まとめて伏せられます。登録は5語まで無料です。取引先が5つに収まるなら、無料のままで足ります。それより多いなら、登録数に上限のない <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=article_kessansho_shiwake&utm_campaign=ai_fuseji_pro" rel="noopener">Pro版（買い切り ¥1,480＋消費税）</a> があります。</p>
+<h2 id="claude">確定申告を Claude（Claude in Chrome・Cowork・Claude Code）に手伝わせるとき</h2>
+<p>Claude には、文章を貼って聞くほかに、ブラウザの画面を操作させる Claude in Chrome、パソコンのフォルダを読ませる Cowork や Claude Code があります。<b>便利になるほど、自分で貼っていない情報まで Claude に渡ります</b>。使い方ごとに、渡る物と気をつける所をまとめました。</p>
+<table>
+<thead><tr><th>使い方</th><th>Claude に渡る物</th><th>気をつける所</th></tr></thead>
+<tbody>
+<tr><td>チャットに貼る</td><td>貼った文章だけ</td><td>取引先名・氏名・口座番号を伏せてから貼る。いちばん加減しやすい使い方です</td></tr>
+<tr><td>Claude in Chrome</td><td>作業中のタブの画面（スクリーンショット）</td><td>会計ソフトやネットバンキングを開いたまま使うと、画面に出ている名前・残高も渡ります。伏せ字の道具では防げません</td></tr>
+<tr><td>Cowork・Claude Code</td><td>つないだフォルダのうち、読んだファイルの中身</td><td>申告書の控えやマイナンバーの入ったフォルダはつながない。伏せた明細だけを入れた作業用のフォルダを別に作る</td></tr>
+</tbody>
+</table>
+<p>Anthropic の公式ヘルプは、Claude in Chrome を<b>機密性の高いサイトでは使わないこと</b>を勧め、機密のアカウントに入れない別のブラウザプロファイルを使うことも検討するよう案内しています（2027年1月1日に<a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" rel="noopener">公式ヘルプ</a>で確認）。e-Tax やマイナポータル、ネットバンキングの画面は、自分で操作するのが無難です。</p>
+<p>分け方の目安は、<b>仕訳の下書き・科目の候補・集計の確かめは Claude、申告書の送信と税務の判断は自分（か税理士）</b>です。<a href="#shiwake">上の仕訳のプロンプト</a>は Claude でもそのまま使えます。個人向けプランの学習の設定は <a href="claude-kojin-joho.html">Claudeに個人情報はどこまで入れていい？</a> で確かめてください。</p>
+<p id="claude-pro">チャットに貼る使い方なら、取引先の名前を拡張機能に登録しておくと毎回まとめて伏せられます。5語までは無料、それより多いなら <a href="https://micoficial.gumroad.com/l/ai-fuseji-pro?utm_source=micoficial_site&utm_medium=article_kessansho_claude&utm_campaign=ai_fuseji_pro" rel="noopener">Pro版（買い切り ¥1,480＋消費税）</a> があります。Claude in Chrome が見る画面や、Cowork・Claude Code が読むファイルの中身は伏せられません。</p>
 <h2>決算書がPDFのときは</h2>
 <ul>
 <li><b>文字が選べるPDF</b>：本文をコピーして伏せ字の道具に貼り、伏せた文章をChatGPTに渡します。PDFそのものをアップロードすると、伏せ忘れがそのまま渡ります</li>
