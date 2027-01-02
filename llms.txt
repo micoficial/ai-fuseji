@@ -19,7 +19,7 @@
 
 - [ChatGPTに顧客情報を入れていい？ 3つの線引き](https://micoficial.github.io/ai-fuseji/articles/customer-info-chatgpt.html)
 - [生成AIに個人情報を入力してしまったら｜最初の10分でやること・会社への報告](https://micoficial.github.io/ai-fuseji/articles/ai-nyuryoku-shimatta.html)
-- [ChatGPTに個人情報を入れないための社内ルール例（利用申請書・誓約書のひな形つき）](https://micoficial.github.io/ai-fuseji/articles/ai-shanai-rule.html)
+- [生成AIの社内ルール例と、国の「中小企業AX実装ガイドライン」（意見募集版）のひな形12項目の使い方](https://micoficial.github.io/ai-fuseji/articles/ai-shanai-rule.html)
 - [個人情報マスキングの方法・やり方3つ](https://micoficial.github.io/ai-fuseji/articles/masking-howto.html)
 - [個人情報のマスキング箇所一覧：AIに貼る前に隠す12か所](https://micoficial.github.io/ai-fuseji/articles/masking-kasho.html)
 - [個人情報マスキングツールの選び方：無料・買い切り・月額](https://micoficial.github.io/ai-fuseji/articles/masking-tool.html)
